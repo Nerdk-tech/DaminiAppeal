@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DAMINI Appeal | Recovery Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --wa-green: #25D366;
+            --wa-dark: #075E54;
+            --glass: rgba(255, 255, 255, 0.1);
+            --text-main: #ffffff;
+            --accent: #00e676;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at top right, #0d1117, #075E54);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 500px;
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+            text-align: center;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .logo-area i {
+            font-size: 3.5rem;
+            color: var(--wa-green);
+            margin-bottom: 10px;
+            filter: drop-shadow(0 0 10px rgba(37, 211, 102, 0.4));
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        p.subtitle {
+            font-size: 0.9rem;
+            opacity: 0.7;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        select, input {
+            width: 100%;
+            padding: 14px;
+            border-radius: 12px;
+            border: none;
+            background: rgba(0, 0, 0, 0.2);
+            color: white;
+            outline: none;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+
+        select:focus, input:focus {
+            background: rgba(0, 0, 0, 0.4);
+            box-shadow: 0 0 0 2px var(--wa-green);
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            border-radius: 12px;
+            border: none;
+            background: var(--wa-green);
+            color: white;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #1ebe57;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3);
+        }
+
+        #resultArea {
+            margin-top: 30px;
+            display: none;
+            text-align: left;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; height: 0; }
+            to { opacity: 1; height: auto; }
+        }
+
+        .appeal-box {
+            background: rgba(255,255,255,0.05);
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            border-left: 4px solid var(--wa-green);
+            margin-top: 10px;
+            white-space: pre-wrap;
+        }
+
+        .copy-btn {
+            background: transparent;
+            border: 1px solid var(--wa-green);
+            margin-top: 10px;
+            font-size: 0.8rem;
+        }
+
+        footer {
+            margin-top: 40px;
+            font-size: 0.75rem;
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="logo-area">
+        <i class="fab fa-whatsapp"></i>
+        <h1>DAMINI APPEAL</h1>
+        <p class="subtitle">Ethical Account Recovery System</p>
+    </div>
+
+    <div class="form-group">
+        <label>Ban Severity</label>
+        <select id="banType">
+            <option value="temp">Temporary Ban</option>
+            <option value="perm">Permanent Ban</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Phone Number (with Country Code)</label>
+        <input type="text" id="phoneNum" placeholder="+234 000 000 0000">
+    </div>
+
+    <button onclick="generateAppeal()">Generate Official Appeal</button>
+
+    <div id="resultArea">
+        <label>Your Custom Appeal:</label>
+        <div class="appeal-box" id="appealContent"></div>
+        <button class="copy-btn" onclick="copyText()">Copy to Clipboard</button>
+    </div>
+
+    <footer>
+        ©2026 Damini Codesphere | All Rights Reserved
+    </footer>
+</div>
+
+<script>
+    function generateAppeal() {
+        const type = document.getElementById('banType').value;
+        const phone = document.getElementById('phoneNum').value;
+        const resultArea = document.getElementById('resultArea');
+        const content = document.getElementById('appealContent');
+
+        if(!phone) {
+            alert("Please enter your phone number first!");
+            return;
+        }
+
+        let message = "";
+
+        if(type === "temp") {
+            message = `Dear WhatsApp support. I believe that my WhatsApp account (${phone}) was banned by mistake, as I have read your terms of use thoroughly and am confident that I have not violated them. However, I noticed an attempted unauthorized access to my account earlier today. Therefore, I request that you review the ban and reactivate my account, as it is my primary means of communication with my family and friends.`;
+        } else {
+            message = `Dear WhatsApp Support Team,\n\nI am writing to formally appeal the permanent oversight on my account (${phone}). After a rigorous review of the Service Terms, I am certain my actions remained within your guidelines. I suspect my account's recent activity was triggered by a security compromise beyond my control. As this account is vital for my daily professional and personal coordination, I kindly request a manual human review to restore my access.\n\nThank you for your time and assistance.`;
+        }
+
+        content.innerText = message;
+        resultArea.style.display = 'block';
+    }
+
+    function copyText() {
+        const text = document.getElementById('appealContent').innerText;
+        navigator.clipboard.writeText(text).then(() => {
+            alert("Appeal copied! Redirecting to WhatsApp Support...");
+            window.open("https://www.whatsapp.com/contact/", "_blank");
+        });
+    }
+</script>
+
+</body>
+  </html>
+  
